@@ -5,3 +5,5 @@ dist/
 .vscode/
 *.log
 Dockerfile
+.env
+.env.*

@@ -1,16 +1,49 @@
-# React + Vite
+# Traffic Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend is a React + Vite app.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Install dependencies and run dev server:
 
-## React Compiler
+```bash
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+By default, API requests use `/api`, and Vite dev proxy forwards to `http://localhost:8080`.
 
-## Expanding the ESLint configuration
+## Production API configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+This app reads API base from `VITE_API_BASE`.
+
+- Development default: `/api`
+- Vercel production: set `VITE_API_BASE` to your deployed backend URL ending with `/api`
+
+Example:
+
+```env
+VITE_API_BASE=https://your-backend-domain.com/api
+```
+
+You can copy values from `.env.example`.
+
+## Vercel deployment setup
+
+This folder includes `vercel.json` configured for Vite build output and SPA routing fallback.
+
+In Vercel project settings:
+
+1. Root Directory: `client`
+2. Build Command: `npm run build`
+3. Output Directory: `dist`
+4. Environment Variable: `VITE_API_BASE=https://your-backend-domain.com/api`
+
+After this, deploy using Vercel dashboard or `vercel --prod`.
+
+## Build and preview
+
+```bash
+npm run build
+npm run preview
+```
