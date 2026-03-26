@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Route Planner</title>
+    <style>
+        :root {
+            --bg: #f5f7fa;
+            --card: #ffffff;
+            --text: #162230;
+            --accent: #0077b6;
+            --accent-soft: #90e0ef;
+            --border: #d8e3ea;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at 20% 20%, #ffffff 0%, var(--bg) 45%, #e9f0f5 100%);
+            display: grid;
+            place-items: center;
+            padding: 1.5rem;
+        }
+
+        .card {
+            width: min(760px, 100%);
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 14px 40px rgba(15, 34, 52, 0.08);
+        }
+
+        h1 {
+            margin: 0 0 0.75rem;
+            font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+        }
+
+        p {
+            margin: 0 0 0.9rem;
+            line-height: 1.6;
+        }
+
+        .chip {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.45rem 0.8rem;
+            border-radius: 999px;
+            background: linear-gradient(120deg, var(--accent-soft), #caf0f8);
+            color: #0a3b53;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.7rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            text-decoration: none;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.65rem 0.95rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .button:hover {
+            background: var(--accent);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+<section class="card">
+    <h1>Java Full-Stack Application</h1>
+    <p>
+        This project now serves both frontend and backend from Spring Boot.
+        The UI is rendered with Thymeleaf templates, and APIs can run alongside it in the same Java service.
+    </p>
+    <span class="chip">Runtime target: Java 21 LTS</span>
+
+    <div class="actions">
+        <a class="button" href="/">Home</a>
+        <a class="button" href="/actuator/health">Health (if actuator is enabled)</a>
+    </div>
+</section>
+</body>
+</html>
